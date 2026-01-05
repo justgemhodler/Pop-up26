@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Popup</title>
+    <!-- Importing a clean font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', sans-serif;
+    }
+
+
+    body{
+        background-color: #0d0a2e47;
+        height: 100vh;
+        display: flex;
+        justify-content:center;
+        align-items: center;
+    }
+
+    button.open {
+        padding: 12px 28px;
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button.open:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+    }
+
+    /* view model - Modal Container */
+    .view-model {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        width: 90%;
+        max-width: 450px;
+        background-color: #111316;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+
+        /* Animation properties */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Fixed the selector: .view-model.active (no space) */
+    .view-model.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .Date {
+        font-size: 14px;
+        color: #94a3b8;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    h1 {
+        color: #f8fafc;
+        font-size: 28px;
+        margin-bottom: 16px;
+    }
+
+    .text {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #cbd5e1;
+        margin-bottom: 24px;
+    }
+
+    a {
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 30px;
+        transition: color 0.2s;
+    }
+
+    a:hover {
+        color: #60a5fa;
+    }
+
+    .close {
+        padding: 10px 24px;
+        background-color: #334155;
+        color: #f8fafc;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .close:hover {
+        background-color: #333d4aaa;
+    }
+
+    /* Simple Backdrop overlay */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s;
+        z-index: 999;
+    }
+
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+
+<body>
+    <button class="open">Open Modal</button>
+
+    <div class="overlay"></div>
+
+    <!-- view model -->
+    <div class="view-model">
+        <p class="Date">January 05, 2026</p>
+        <h1>New Update!</h1>
+        <p class="text">
+            We've just pushed a major update to our platform. Explore the new glassmorphism UI components and improved
+            performance optimizations.
+        </p>
+        <a href="#">Learn more about updates</a>
+        <button class="close">Close Window</button>
+    </div>
+
+    <script>
+        const openBtn = document.querySelector('.open');
+        const viewModel = document.querySelector('.view-model');
+        const closeBtn = document.querySelector('.close');
+        const overlay = document.querySelector('.overlay');
+
+        function openModal() {
+            viewModel.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeModal() {
+            viewModel.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal); // Clicking outside also closes
+    </script>
+</body>
+
+</html>
